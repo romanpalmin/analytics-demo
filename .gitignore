@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.env
+.env.*
+!.env.example
+
+# Рабочие материалы — не для публичного репозитория
+CLAUDE.md
+AGENTS.md
+JOURNAL.md
+docs/
+.claude/
+.tmp/
