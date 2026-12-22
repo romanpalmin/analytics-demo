@@ -5,6 +5,11 @@
  */
 
 import initSqlJs, { type Database as SqlJsDatabase, type SqlJsStatic } from 'sql.js';
+// Единственный нужный wasm-файл как URL-ассет: Vite кладёт его в dist/assets
+// и подставляет хеш-ссылку. Импорт каталога node_modules целиком (прежний
+// new URL('../../node_modules/sql.js/dist', …)) раздувал dist до 29 МБ —
+// Vite копировал ВСЕ варианты сборок sql.js (asm/debug/worker/zip).
+import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { recalculateAllFifo, recalculateFifo, type FifoDatabase } from '../core/fifo';
 import { rebuildFinancialJournal } from '../core/seed';
 
@@ -12,9 +17,8 @@ let sqlJsPromise: Promise<SqlJsStatic> | null = null;
 
 function loadSqlJs(): Promise<SqlJsStatic> {
   if (!sqlJsPromise) {
-    // wasm-файл рядом с бандлом; Vite отдаёт его как статический ассет
     sqlJsPromise = initSqlJs({
-      locateFile: (f: string) => new URL(`../../node_modules/sql.js/dist/${f}`, import.meta.url).href,
+      locateFile: () => wasmUrl,
     }) as unknown as Promise<SqlJsStatic>;
   }
   return sqlJsPromise;

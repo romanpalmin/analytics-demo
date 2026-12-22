@@ -12,6 +12,7 @@ import { WasmDb, afterMutation, recalculateAllFifo } from './wasmDb';
 import { loadSeed } from '../core/seed';
 import { transactMutation } from './mutations';
 import { saveDump, loadDump, clearDump, persistenceAvailable } from './persistence';
+import { theme, toggleTheme } from './theme';
 import { fmtMoney, fmtPct, fmtDate, fmtSigned } from './format';
 import schema from '../../sql/schema.sql?raw';
 import seedJson from '../../data/seed.json';
@@ -287,10 +288,27 @@ onMounted(async () => {
   <main class="wrap">
     <header class="head">
       <h1>Управленческая аналитика</h1>
-      <div class="period">
-        <label>с <input type="date" v-model="dateFrom" @change="refresh" /></label>
-        <label>по <input type="date" v-model="dateTo" @change="refresh" /></label>
-        <button class="ghost" @click="resetToSeed">Сбросить к тестовым данным</button>
+      <div class="head-controls">
+        <div class="period">
+          <label>с <input type="date" v-model="dateFrom" @change="refresh" /></label>
+          <label>по <input type="date" v-model="dateTo" @change="refresh" /></label>
+          <button class="ghost" @click="resetToSeed">Сбросить к тестовым данным</button>
+        </div>
+        <button
+          class="ghost icon-btn"
+          :aria-label="theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'"
+          :title="theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'"
+          @click="toggleTheme"
+        >
+          <!-- солнце в тёмной теме (переключает на светлую), луна в светлой -->
+          <svg v-if="theme === 'dark'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -476,6 +494,7 @@ onMounted(async () => {
 
 <style>
 :root {
+  color-scheme: light;
   --bg: #f6f7f9;
   --panel: #ffffff;
   --text: #1a2233;
@@ -485,19 +504,33 @@ onMounted(async () => {
   --pos: #1a7f4b;
   --neg: #c23a3a;
 }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #14181f; --panel: #1d232c; --text: #e8ecf2; --muted: #94a0b0; --line: #2c3542;
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
     --bg: #14181f; --panel: #1d232c; --text: #e8ecf2; --muted: #94a0b0; --line: #2c3542;
   }
+}
+/* Переключение темы через View Transition API: без transition на *,
+   иначе текст и фон анимируются в разные стороны и чипы мигают */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, sans-serif; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
 .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.head-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 h1 { font-size: 20px; margin: 0; }
 h2 { font-size: 15px; margin: 0 0 12px; }
 h2 small { color: var(--muted); font-weight: 400; }
 .period { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+/* «с/по» в строку с инпутом: глобальный label ниже — колонкой (для форм),
+   а в периоде он давал неравномерную разметку */
+.period label { flex-direction: row; align-items: center; gap: 6px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
 .card.primary { border-color: var(--accent); }
@@ -523,4 +556,7 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color:
 input, select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); font: inherit; }
 button { padding: 8px 14px; border: none; border-radius: 7px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
 button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+button.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px; }
+button.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type='date'] { color-scheme: inherit; }
 </style>
