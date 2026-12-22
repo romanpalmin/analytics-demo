@@ -1,0 +1,49 @@
+{
+  "products": [
+    { "sku": "A", "name": "Товар А" },
+    { "sku": "B", "name": "Товар Б" }
+  ],
+  "marketplaces": [
+    { "code": "ozon", "name": "Ozon" },
+    { "code": "wb", "name": "Wildberries" }
+  ],
+  "listings": [
+    { "productSku": "A", "marketplaceCode": "ozon", "externalId": "OZ-100001" },
+    { "productSku": "A", "marketplaceCode": "wb",   "externalId": "WB-200001" },
+    { "productSku": "B", "marketplaceCode": "ozon", "externalId": "OZ-100002" },
+    { "productSku": "B", "marketplaceCode": "wb",   "externalId": "WB-200002" }
+  ],
+  "purchases": [
+    {
+      "supplierName": "Поставщик 1",
+      "purchasedOn": "2026-12-01",
+      "items": [ { "productSku": "A", "qty": 1, "unitCost": 800 } ]
+    },
+    {
+      "supplierName": "Поставщик 1",
+      "purchasedOn": "2026-12-03",
+      "items": [ { "productSku": "A", "qty": 3, "unitCost": 1000 } ]
+    },
+    {
+      "supplierName": "Поставщик 2",
+      "purchasedOn": "2026-12-04",
+      "items": [ { "productSku": "B", "qty": 5, "unitCost": 600 } ]
+    }
+  ],
+  "sales": [
+    { "soldOn": "2026-12-05", "marketplaceCode": "ozon", "productSku": "A", "qty": 2, "unitPrice": 1500 },
+    { "soldOn": "2026-12-06", "marketplaceCode": "wb",   "productSku": "A", "qty": 1, "unitPrice": 1500 },
+    { "soldOn": "2026-12-07", "marketplaceCode": "ozon", "productSku": "B", "qty": 2, "unitPrice": 1200 }
+  ],
+  "expenses": [
+    { "marketplaceCode": "ozon", "productSku": "A", "type": "commission",  "amount": 300, "expenseDate": "2026-12-05" },
+    { "marketplaceCode": "ozon", "productSku": "A", "type": "logistics",   "amount": 100, "expenseDate": "2026-12-05" },
+    { "marketplaceCode": "ozon", "productSku": "A", "type": "advertising", "amount": 150, "expenseDate": "2026-12-05" },
+    { "marketplaceCode": "wb",   "productSku": "A", "type": "commission",  "amount": 150, "expenseDate": "2026-12-06" },
+    { "marketplaceCode": "wb",   "productSku": "A", "type": "logistics",   "amount": 50,  "expenseDate": "2026-12-06" },
+    { "marketplaceCode": "wb",   "productSku": "A", "type": "advertising", "amount": 100, "expenseDate": "2026-12-06" },
+    { "marketplaceCode": "ozon", "productSku": "B", "type": "commission",  "amount": 240, "expenseDate": "2026-12-07" },
+    { "marketplaceCode": "ozon", "productSku": "B", "type": "logistics",   "amount": 120, "expenseDate": "2026-12-07" },
+    { "marketplaceCode": "ozon", "productSku": "B", "type": "advertising", "amount": 80,  "expenseDate": "2026-12-07" }
+  ]
+}
