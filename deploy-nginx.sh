@@ -1,6 +1,6 @@
 #!/bin/bash
 # Деплой analytics-demo на VPS: nginx-блок + расширение сертификата.
-# Запускается Романом:  ! bash deploy-nginx.sh
+# Запуск:  bash deploy-nginx.sh  (предполагается ssh-доступ к хосту с правами sudo)
 set -u
 
 SLUG=analytics-demo
