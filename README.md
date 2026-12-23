@@ -58,7 +58,9 @@ data/seed.json            ▲                  ▲
 - Отчёт товар×площадка — один SQL-запрос (`sql/reports.sql`), драйвер — UNION трёх агрегатов, чтобы расходы по товару без продаж не терялись.
 
 Подробнее: схема БД — [`sql/schema.sql`](sql/schema.sql) (10 таблиц, внешние ключи),
-SQL отчёта — [`sql/reports.sql`](sql/reports.sql), тесты — [`tests/`](tests/).
+SQL отчёта — [`sql/reports.sql`](sql/reports.sql), тесты — [`tests/`](tests/),
+архитектура и ER-диаграмма — [`ARCHITECTURE.md`](ARCHITECTURE.md),
+ответы на задание №3 (развитие системы и эксплуатация) — [`TASK3-ANSWERS.md`](TASK3-ANSWERS.md).
 
 ## Тесты
 
