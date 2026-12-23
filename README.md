@@ -1,5 +1,7 @@
 # Прототип управленческой аналитики e-commerce
 
+[![CI](https://github.com/romanpalmin/analytics-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/romanpalmin/analytics-demo/actions/workflows/ci.yml)
+
 Прототип модуля управленческой аналитики для компании, торгующей на маркетплейсах
 (Ozon / Wildberries): товарный учёт, себестоимость продаж методом FIFO,
 прибыль по товарам и площадкам, детализация каждого показателя до операции.
